@@ -66,5 +66,8 @@ Cloudflare Workers Freeも候補だが、10ms CPU制限とNext.jsアダプター
 - `/api/health` 200、`/login` 200、認証なしCron 401を確認。64件の単体テスト、型チェック、Lint成功。ローカルの本番ビルドは環境制限で失敗したため、Vercel上の本番ビルドで検証済み。DB統合テストは接続制限で未完了。
 - Vercel Cron登録済み。旧Railway remindersのcronScheduleを無効化済み。
 - Cloudflare DNS切り替え・TLS発行済み。独自ドメインからVercelの応答を確認（ヘルスチェック200、ログイン200、Cron認証なし401、HEAD 405）。
-- 旧Railway Web/CronのGitHub自動デプロイ連携を解除済み。旧Webの停止とRailway解約は最終確認待ち。
+- 利用者による独自ドメインでの家庭データ表示確認済み。
+- 旧Railway Web/CronのGitHub自動デプロイ連携を解除済み。解約後の確認で両サービスのactiveDeploymentsは空、Cronと次回実行なし、Volumeは0件。
+- Railwayの解約予約をAPIで確認: `cancelAtPeriodEnd=true`、契約終了は2026-12-30 11:00 JST。終了日までは契約表示がactiveのまま。未精算の利用料金が最終請求される可能性は残る。
+- 翌朝の実際のメール・Push配信はまだ未確認。Cron定義と認証の動作を検証済み。
 - DNSの推奨値: `@ CNAME 2b30eba1d230736e.vercel-dns-017.com`、DNSのみ（プロキシOFF）。MX/TXTやネームサーバーは維持する。

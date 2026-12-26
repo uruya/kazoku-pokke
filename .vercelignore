@@ -1,0 +1,8 @@
+artifacts/
+.railway/
+.env*
+!.env.example
+backups/
+work/
+*.dump
+*.sql.gz

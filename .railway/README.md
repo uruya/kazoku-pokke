@@ -1,5 +1,10 @@
 # Railway configuration
 
+> Legacy recovery configuration. Production is moving to Vercel Hobby; see
+> [the migration record](../docs/vercel-migration.md) before applying anything.
+> `railway config apply` would restore the old daily cron and may restart paid
+> services. Keep this snapshot for rollback only during the migration.
+
 This project defines its Railway infrastructure in code.
 
 ```txt

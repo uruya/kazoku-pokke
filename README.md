@@ -8,7 +8,7 @@
 
 ### 必要な環境
 
-- Node.js 22以上
+- Node.js 22.x
 - npm 10以上を推奨
 - Docker Desktop または Docker Engine（ローカルPostgreSQL用）
 
@@ -47,12 +47,18 @@ Supabase標準のメール送信は開発確認用です。家族などプロジ
 
 1. ResendでAPIキーを作成し、`RESEND_API_KEY` に設定します。
 2. Resendで認証済みの送信元を `REMINDER_EMAIL_FROM` に設定します。
-3. 推測されにくいランダム文字列を `CRON_SECRET` に設定します。WebサービスとCronサービスで同じ値を使います。
-4. Railwayで同じリポジトリからCron用サービスを追加し、Start Commandを `npm run reminders:trigger`、Cron Scheduleを `0 23 * * *` にします。Railway CronはUTC基準のため、日本時間の毎朝8時に実行されます。\n5. `npx web-push generate-vapid-keys` でVAPID鍵を生成し、公開鍵を `NEXT_PUBLIC_VAPID_PUBLIC_KEY`、秘密鍵を `VAPID_PRIVATE_KEY` に設定します。\n6. `VAPID_SUBJECT` に運営者の連絡先（例：`mailto:admin@example.com`）を設定します。WebサービスとCronサービスで同じVAPID設定を使います。
+3. 推測されにくいランダム文字列を `CRON_SECRET` に設定します。Vercel Cronが同じ値をAuthorizationヘッダーへ自動設定します。
+4. Vercel Hobbyへデプロイすると `vercel.json` の `0 23 * * *` に従い、日本時間の毎朝8時台に `/api/cron/reminders` を実行します。Hobbyは1日1回・最大59分の時刻ずれがあります。
+5. 新規導入時のみ `npx web-push generate-vapid-keys` でVAPID鍵を生成し、公開鍵を `NEXT_PUBLIC_VAPID_PUBLIC_KEY`、秘密鍵を `VAPID_PRIVATE_KEY` に設定します。移行時は既存の鍵を引き継いでください。
+6. `VAPID_SUBJECT` に運営者の連絡先（例：`mailto:admin@example.com`）を設定します。
 
-Cron用サービスにも `NEXT_PUBLIC_APP_URL`、`CRON_SECRET`、3つのVAPID設定を追加してください。メールとスマホ通知は「その他」で別々に有効化できます。スマホ通知は端末ごとの設定です。
+VercelのProduction環境に `.env.example` の本番用設定を登録します。Cron専用サービスは不要です。メールとスマホ通知は「その他」で別々に有効化できます。スマホ通知は端末ごとの設定です。
 
 ローカルで `npm run reminders:trigger` を実行する場合は、プロジェクト直下の `.env` が自動で読み込まれます。独自ドメインをResendで認証するまでは、テスト用として `かぞくポッケ <onboarding@resend.dev>` を利用できますが、送信先はResendアカウント所有者のメールアドレスに限られます。家族など他の利用者へ送信する前に、認証済みドメインのメールアドレスへ変更してください。
+
+## 本番デプロイ
+
+移行先はVercel Hobby（個人・非商用利用）、データベースと認証は既存のSupabaseを使います。環境変数の引き継ぎ、独自ドメインの切り替え、Railwayの停止・解約は [移行手順](docs/vercel-migration.md) を参照してください。設定ファイルの追加だけでは本番の切り替えやRailwayの課金停止は完了しません。
 
 ## 使用技術
 

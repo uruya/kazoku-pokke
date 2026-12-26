@@ -11,7 +11,7 @@ export default function PrivacyPage() {
   return (
     <PublicPageShell
       title="プライバシーポリシー"
-      description="かぞくポッケにおける個人情報と利用者データの取り扱いを説明します。制定日：2026年9月6日・最終改定日：2026年9月8日"
+      description="かぞくポッケにおける個人情報と利用者データの取り扱いを説明します。制定日：2026年9月6日・最終改定日：2026年12月26日"
     >
       <PublicInfoSection title="1. 運営者">
         <p>
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
         <p>サービス提供のため、主に次の事業者へ必要な範囲で取り扱いを委託します。</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>Supabase：認証およびデータベース</li>
-          <li>Railway：アプリケーションのホスティング、実行およびログ管理</li>
+          <li>Vercel（移行期間中はRailwayも利用）：アプリケーションのホスティング、実行およびログ管理</li>
           <li>Resend：利用者が有効にした通知メールの配信</li>\n          <li>Apple、Google、Mozilla等のブラウザ提供事業者：利用者が有効にしたPush通知の配信</li>
         </ul>
         <p>
